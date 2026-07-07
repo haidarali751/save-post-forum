@@ -8,6 +8,24 @@ It is split into two packages:
 
 ---
 
+## Environment setup
+
+Copy the example env files before running locally:
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+```
+
+| File | Purpose |
+|------|---------|
+| `.env` | Shared DB credentials + backend vars (used by Docker Compose) |
+| `backend/.env` | `DATABASE_URL` for Prisma/backend |
+| `frontend/.env.local` | `NEXT_PUBLIC_API_URL` for frontend API calls |
+
+---
+
 ## Running with Docker (DB only)
 
 Docker Compose in this repo is currently used to run **PostgreSQL only**.  
