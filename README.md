@@ -45,13 +45,13 @@ docker compose up db -d --build
 
 ---
 
-## 🛠️ Running Locally (without Docker)
+## 🛠️ Running Locally (App local, DB in Docker)
 
 ### Prerequisites
 * **Node.js** (v18.0 or later, v22.14.0 is active)
 * **Docker** (to run PostgreSQL on port `5433`)
 
-### 1. Backend Server Setup & Start
+### 1. Start Database + Backend
 Navigate to the `backend/` directory:
 ```bash
 cd ..
