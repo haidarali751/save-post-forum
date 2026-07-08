@@ -18,9 +18,21 @@ const PORT = process.env.PORT || 4000;
 // Apply Helmet security headers
 app.use(helmet());
 
+const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS
+    ?? 'http://localhost:3000')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
 // Enable CORS for frontend client
 app.use(cors({
-    origin: 'http://localhost:3000',
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, origin ?? allowedOrigins[0]);
+            return;
+        }
+        callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
     credentials: true,
     methods: ['GET', 'POST', 'DELETE', 'OPTIONS', 'PUT', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Cookie']
